@@ -11,7 +11,7 @@
 ![Python](https://img.shields.io/badge/Python-3-0f6b54?style=flat-square&logo=python&logoColor=white)
 ![ezBookkeeping](https://img.shields.io/badge/ezBookkeeping-2.2.0-0f6b54?style=flat-square)
 ![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-e9b44c?style=flat-square)
-[![pdnczone.com](https://img.shields.io/badge/حمایت-pdnczone.com-e9b44c?style=flat-square)](https://pdnczone.com)
+[![pdnczone.com](https://img.shields.io/badge/support-pdnczone.com-e9b44c?style=flat-square)](https://pdnczone.com)
 
 [نصب](#نصب) · [آیفون و پیامک](docs/iphone.md) · [تنظیمات](docs/settings.md) · [سؤال‌های رایج](#سؤالهای-رایج) · [حمایت](#حمایت)
 
