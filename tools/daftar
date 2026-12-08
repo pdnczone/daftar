@@ -1,0 +1,40 @@
+#!/bin/sh
+# daftar: day-to-day commands for a Daftar install.
+P=/opt/daftar
+EZ="$P/core/ezbookkeeping --no-boot-log --conf-path $P/secret/ezbookkeeping.ini"
+[ "$(id -u)" = 0 ] || { echo "با sudo اجرا کن: sudo daftar $*"; exit 1; }
+case "$1" in
+links) cat "$P/secret/links.txt" ;;
+status) systemctl --no-pager status daftar-core daftar-web daftar-panel | grep -E '●|Active:' ;;
+restart) systemctl restart daftar-core daftar-web daftar-panel && echo "ری‌استارت شد." ;;
+logs) journalctl -u 'daftar-*' -n "${2:-80}" --no-pager ;;
+backup) runuser -u daftar -- env DAFTAR_HOME="$P" python3 "$P/app/backup.py" && ls -1 "$P/backups" | tail -3 ;;
+password)
+	[ -n "$2" ] && [ -n "$3" ] || { echo "استفاده: sudo daftar password USER NEW_PASSWORD"; exit 1; }
+	runuser -u daftar -- $EZ userdata user-modify-password -n "$2" -p "$3" && echo "رمز عوض شد." ;;
+2fa-off)
+	[ -n "$2" ] || { echo "استفاده: sudo daftar 2fa-off USER"; exit 1; }
+	runuser -u daftar -- $EZ userdata user-2fa-disable -n "$2" ;;
+edit)
+	f="$P/${2:-targets}.json"
+	[ -f "$f" ] || { echo "یکی از: targets, debts, config"; exit 1; }
+	${EDITOR:-nano} "$f" && python3 -m json.tool "$f" >/dev/null && chown daftar:daftar "$f" &&
+		systemctl restart daftar-web daftar-panel && echo "ذخیره شد." ;;
+update)
+	echo "برای به‌روزرسانی، همون دستور نصب رو دوباره اجرا کن؛ اطلاعات و تنظیمات می‌مونن." ;;
+*)
+	cat <<'H'
+دستورهای دفتر (با sudo):
+  daftar links              آدرس‌ها و نام کاربری
+  daftar status             وضعیت سرویس‌ها
+  daftar restart            ری‌استارت همه
+  daftar logs [N]           آخرین لاگ‌ها
+  daftar backup             بک‌آپ همین الان (پوشهٔ backups)
+  daftar edit targets       سقف‌ها و حداقل درآمدها
+  daftar edit debts         قسط‌ها و بدهی‌های ماهانه
+  daftar edit config        حساب‌ها، بانک‌ها، پرداخت‌های سریع، نرخ دلار
+  daftar password USER PASS عوض کردن رمز
+  daftar 2fa-off USER       خاموش کردن 2FA اگه گوشی رو گم کردی
+H
+	;;
+esac

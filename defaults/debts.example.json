@@ -1,0 +1,5 @@
+[
+ {"name": "قسط وام بانک", "amount": 3000000, "start": [1405, 1], "count": 36, "category": "قسط وام"},
+ {"name": "اجاره خانه", "amount": 15000000, "start": [1405, 1], "count": 9999, "category": "اجاره خانه"},
+ {"name": "اشتراک سرور", "amount": null, "start": [1405, 1], "count": 9999, "category": "سرور و هاست", "dollar": true}
+]

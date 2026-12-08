@@ -1,0 +1,16 @@
+{
+ "savings_percent": 30,
+ "limits": [
+  {"category": "خورد و خوراک", "amount": null, "currency": "IRR"},
+  {"category": "رستوران و کافه", "amount": null, "currency": "IRR"},
+  {"category": "اجاره خانه", "amount": null, "currency": "IRR"},
+  {"category": "قبوض", "amount": null, "currency": "IRR"},
+  {"category": "حمل‌ونقل", "amount": null, "currency": "IRR"},
+  {"category": "تفریح", "amount": null, "currency": "IRR"},
+  {"category": "خرید و پوشاک", "amount": null, "currency": "IRR"}
+ ],
+ "minimums": [
+  {"category": "حقوق", "amount": null, "currency": "IRR"},
+  {"category": "پروژه و فریلنس", "amount": null, "currency": "IRR"}
+ ]
+}

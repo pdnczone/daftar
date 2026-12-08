@@ -1,0 +1,13 @@
+{
+ "accounts": {
+  "savings": "پس‌انداز",
+  "other": "حساب‌های دیگر من",
+  "debt": "بدهی‌های پرداخت‌نشدهٔ این ماه",
+  "dollar_card": ""
+ },
+ "banks": {},
+ "income_first": [],
+ "quick_pay": [],
+ "usd_rate_toman": 0,
+ "ports": {"core": 8780, "panel": 8781, "web": 8782}
+}
